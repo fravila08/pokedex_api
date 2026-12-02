@@ -32,7 +32,7 @@ class GetExercises(APIView):
 
         # SECRET
         headers = {
-            "x-rapidapi-key": os.environ.get("X-RAPIDAPI-KEY"),
+            "x-rapidapi-key": os.environ.get("XRAPIDAPI_KEY"),
             "x-rapidapi-host": "exercisedb.p.rapidapi.com"
         }
 
