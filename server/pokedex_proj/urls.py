@@ -15,12 +15,17 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.urls import include, path
 
 
 def home(request):
     return HttpResponse("<h1>Django RESTful API</h1>")
+
+def custom_404(request, exception):
+    return JsonResponse({"error": "non-configured endpoint"}, status=404)
+
+handler404 = custom_404
 
 
 urlpatterns = [
@@ -29,5 +34,5 @@ urlpatterns = [
     path('api/v1/pokemon/', include('pokemon_app.urls')),
     path('api/v1/moves/', include('move_app.urls')),
     path('api/v1/auth/', include('trainer_app.urls')),
-    path('api/', include('api_app.urls'))
+    path('api/', include('api_app.urls')),
 ]
